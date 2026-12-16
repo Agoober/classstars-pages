@@ -185,7 +185,7 @@
     <div class="page-meta">
       <span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Effective June 7, 2026
+        Effective June 7, 2026 · Last updated December 16, 2026
       </span>
       <span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -224,12 +224,13 @@
     <p>Class Stars does <strong>not</strong> collect any data from you. The app does not have a backend server, registration system, or user account.</p>
     <p>All information you enter into the app — including student names, attendance records, point transactions, exam scores, and settings — is entered by you and stored exclusively on your device or your personal iCloud account. This includes:</p>
     <ul>
-      <li>Student names, IDs, class group, and notes</li>
+      <li>Student names, preferred names, student IDs, classes, and notes</li>
       <li>Attendance records (date, status, points delta)</li>
-      <li>Point and star transactions and adjustments</li>
+      <li>Point and star transactions and adjustments, rewards, and star redemptions (with notes)</li>
       <li>Exam scores and grade labels</li>
-      <li>App settings (default points, conversion rate, log mode)</li>
-      <li>Excel workbook import/export history</li>
+      <li>Reset history</li>
+      <li>App settings (default points, conversion rate, log mode, backups, reminders)</li>
+      <li>An import log (file names and counts)</li>
     </ul>
     <p>We never see, access, or receive any of this data.</p>
   </section>
@@ -237,12 +238,14 @@
   <section class="doc-section" id="data-stored">
     <h2 class="section-heading"><span class="section-num">3</span> Where Data is Stored</h2>
     <p>All app data is stored locally on your iPhone or iPad using Apple's SwiftData framework. Data files reside in the app's sandboxed Application Support directory, which is not accessible to other apps or to us.</p>
-    <p>Excel files you export are saved to your device's Files app. Excel files you import are read from your device's Files app. Neither operation transmits data over the internet.</p>
+    <p><strong>Automatic backups.</strong> Class Stars saves full Excel copies of your class data (weekly by default; daily, weekly, or off in <strong>Settings → Backups</strong>), and also before a reset or Delete All Data. The newest 10 are kept in the Files app under <strong>On My iPhone (or iPad) → Class Stars → Backups</strong>, where you, and any app you choose to open them with, can read them. They are included in your device's own backup.</p>
+    <p><strong>Exports.</strong> Excel exports and PDF progress reports are shared through the iOS share sheet to wherever you choose (Files, AirDrop, Mail, printing). Anyone you send them to can read the student data in them. Excel files you import are read on your device. None of this sends data to us.</p>
+    <p><strong>Notifications.</strong> The optional attendance reminder is a local notification scheduled on your device. Its text contains no student data.</p>
   </section>
 
   <section class="doc-section" id="icloud">
     <h2 class="section-heading"><span class="section-num">4</span> iCloud Sync</h2>
-    <p>If you are signed into iCloud on your device and have iCloud enabled for Class Stars, the app will use <strong>Apple's CloudKit</strong> to sync your data across your personal devices (e.g., iPhone and iPad).</p>
+    <p>When you are signed into iCloud on your device, Class Stars automatically uses <strong>Apple's CloudKit</strong> to sync your data (not the backup files) across your personal devices (e.g., iPhone and iPad). There is no switch for this inside the app.</p>
     <div class="star-box">
       <p><strong>Important:</strong> iCloud sync is handled entirely by Apple's infrastructure. Your data is encrypted in transit and at rest by Apple. We do not have access to your iCloud data. Apple's iCloud privacy practices are governed by <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
     </div>
@@ -264,8 +267,8 @@
   <section class="doc-section" id="children">
     <h2 class="section-heading"><span class="section-num">7</span> Children's Privacy</h2>
     <p>Class Stars is designed for use by teachers. It is not directed at children, and teachers should not allow students to use or access the app directly.</p>
-    <p>Student data entered into the app (names, scores, attendance) is managed entirely by the teacher on their own device and is never transmitted to us or any third party. Teachers are responsible for complying with applicable laws — including FERPA (in the US), COPPA, and equivalent regulations in their jurisdiction — when entering student information into any app.</p>
-    <p>Because we collect no data and have no backend, we have no way to receive or store student information and therefore cannot be a data processor of student records under these laws.</p>
+    <p>The leaderboard and random student picker show student names on screen, so choose what you display to the class.</p>
+    <p>Student data entered into the app (names, scores, attendance) is managed entirely by the teacher on their own devices and in their own iCloud, and is never transmitted to us or any third party. The developer does not receive student information. Teachers and schools should follow their school's policies and applicable laws (such as FERPA in the US) when entering student information into any app.</p>
   </section>
 
   <section class="doc-section" id="data-deletion">
@@ -273,16 +276,16 @@
     <p>Because all data is stored on your device, you are in full control of deletion:</p>
     <ul>
       <li><strong>Delete individual records</strong> — swipe to delete students, attendance records, or exam scores within the app.</li>
-      <li><strong>Delete all data</strong> — go to <strong>Settings → Import / Export → Reset All Data</strong> within the app.</li>
-      <li><strong>Delete the app</strong> — uninstalling Class Stars from your device removes all locally stored data permanently.</li>
-      <li><strong>iCloud data</strong> — if iCloud sync was enabled, deleting the app or resetting data also removes the iCloud copy. You can also manage iCloud data at <strong>iCloud.com → Settings → Manage Storage</strong>.</li>
+      <li><strong>Delete all data</strong> — go to <strong>Settings → Danger Zone → Delete All Data</strong> within the app. If iCloud sync is on, this also removes the data from iCloud and your other devices. Class Stars first saves a backup workbook in <strong>Settings → Backups</strong> (also in the Files app), so delete your backups there too to remove every copy. Settings are kept unless you choose to reset them.</li>
+      <li><strong>Delete the app</strong> — uninstalling Class Stars removes the data and backups stored on that device. It does <strong>not</strong> remove the iCloud copy.</li>
+      <li><strong>iCloud data</strong> — to remove the iCloud copy, use Delete All Data while sync is on, or go to <strong>Settings → [Your Name] → iCloud → Manage Account Storage → Class Stars</strong> on your device and delete its data.</li>
     </ul>
     <p>Since we never receive your data, there is nothing for us to delete on our end.</p>
   </section>
 
   <section class="doc-section" id="changes">
     <h2 class="section-heading"><span class="section-num">9</span> Changes to This Policy</h2>
-    <p>If we update this Privacy Policy, we will revise the "Effective" date at the top of this page and release a new version of the app with the updated policy. We encourage you to review this policy periodically.</p>
+    <p>If we update this Privacy Policy, we will revise the "Last updated" date at the top of this page and post the updated policy at this address. We encourage you to review this policy periodically.</p>
     <p>Because the app collects no data and has no backend, future changes are expected to be minimal.</p>
   </section>
 
