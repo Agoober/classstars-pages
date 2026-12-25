@@ -107,7 +107,7 @@
     .faq-chevron { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-text-faint); transition: transform 300ms cubic-bezier(0.16,1,0.3,1), color var(--transition); }
     .faq-question[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); color: var(--color-primary); }
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 400ms cubic-bezier(0.16,1,0.3,1); }
-    .faq-answer.open { max-height: 600px; }
+    .faq-answer.open { max-height: 1600px; }
     .faq-answer-inner { padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--color-divider); }
     .faq-answer-inner p { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: 0.75rem; }
     .faq-answer-inner p:last-child { margin-bottom: 0; }
@@ -349,10 +349,11 @@
       <div class="faq-answer" id="faq-10" role="region">
         <div class="faq-answer-inner">
           <p><strong>Replace All</strong> — deletes all existing data and replaces it entirely with the contents of the imported workbook. Use this for a clean restore from a backup.</p>
-          <p><strong>Merge by ID</strong> — adds new records from the workbook that don't already exist in the app (matched by Student ID, Record ID, Transaction ID, or Score ID). Existing records are not modified. Use this to import a workbook that contains new data alongside records already in the app — for example, adding scores you edited in Numbers without duplicating anything.</p>
+          <p><strong>Merge by ID</strong> — adds new records from the workbook that don't already exist in the app (matched by Student ID, Record ID, Transaction ID, or Score ID). Use this only with a workbook you exported from Class Stars, so the IDs match — for example, to add new scores you typed in Numbers.</p>
+          <p><strong>Check the Student IDs before you merge.</strong> Students are matched by <code>StudentID</code>, not by name. If the workbook uses the same ID for a different child, such as a roster made in another app or for another class, the two children's records can be mixed together.</p>
           <div class="tip">
             <span class="tip-icon">💡</span>
-            <p><strong>Tip:</strong> Export first, make changes in Numbers/Excel, then import back using <strong>Merge by ID</strong> to apply only the changes. If you changed a score that already exists, delete the old record in the app before re-importing.</p>
+            <p><strong>Tip:</strong> Export to Excel before any import and keep that file, so you can go back if something looks wrong. If you changed a score that already exists, delete the old record in the app before you merge.</p>
           </div>
         </div>
       </div>
@@ -396,9 +397,15 @@
             <li>Force-quit the app and relaunch it</li>
             <li>Make sure you're signed into iCloud in <strong>Settings → [Your Name]</strong></li>
             <li>Try disabling iCloud for Class Stars temporarily: <strong>Settings → [Your Name] → iCloud → Class Stars → toggle off</strong>, then relaunch</li>
-            <li>If all else fails, delete and reinstall the app (this clears the local data store and lets the app start fresh)</li>
           </ul>
-          <p>If the issue continues, please email us with your iOS version and device model.</p>
+          <p>If the issue continues, please email us with your iOS version and device model before you try anything else.</p>
+          <p><strong>Don't delete the app until you have copied your backups.</strong> Deleting Class Stars also deletes the data and backups stored on that device. If your data hasn't synced to iCloud and you have no copy elsewhere, it can't be recovered. To save a copy first:</p>
+          <ul>
+            <li>Open the <strong>Files</strong> app and go to <strong>On My iPhone (or iPad) → Class Stars → Backups</strong></li>
+            <li>Copy the newest files somewhere outside the Class Stars folder, such as iCloud Drive, and check that they open</li>
+            <li>Only then delete and reinstall the app. If your classes don't come back from iCloud, import the newest file with <strong>Replace All</strong></li>
+          </ul>
+          <p>If the Backups folder is empty or missing, don't delete the app. Email us first.</p>
         </div>
       </div>
     </div>
@@ -423,8 +430,9 @@
       </button>
       <div class="faq-answer" id="faq-14" role="region">
         <div class="faq-answer-inner">
-          <p>Go to <strong>Settings → Import / Export → Reset All Data</strong>. This permanently deletes all students, attendance, point transactions, exam scores, and import history from the app and from iCloud (if sync is enabled).</p>
-          <p>Alternatively, deleting the app from your device removes all locally stored data.</p>
+          <p>Go to <strong>Settings → Danger Zone → Delete All Data</strong>. If iCloud sync is on, this also removes the data from iCloud and your other devices.</p>
+          <p>Class Stars saves a backup workbook first. To remove every copy, also delete your backups in <strong>Settings → Backups</strong>, and any files you exported.</p>
+          <p>Deleting the app removes the data and backups stored on that device. It does <strong>not</strong> remove the iCloud copy. To remove that, use Delete All Data while sync is on, or go to <strong>Settings → [Your Name] → iCloud → Manage Account Storage → Class Stars</strong> on your device.</p>
         </div>
       </div>
     </div>
